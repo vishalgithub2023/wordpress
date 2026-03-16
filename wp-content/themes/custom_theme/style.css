@@ -1,0 +1,307 @@
+/*
+Theme Name: Custom Theme
+Author: Vishal
+Version: 1.0
+*/
+
+/* =========================
+   Body
+========================= */    
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.site-header{
+    background:#222;
+    padding:20px;
+}
+
+.header-container{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* Branding */
+
+.site-branding h1{
+    color:white;
+    margin:0;
+}
+
+.site-branding p{
+    color:#ddd;
+    margin:0;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.nav-menu{
+    list-style:none;
+    display:flex;
+    gap:15px; /* closer tabs */
+    margin:0;
+    padding:0;
+}
+
+.nav-menu li{
+    position:relative;
+}
+
+/* Main menu links */
+
+.nav-menu > li > a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    padding:8px 12px;
+    display:block;
+}
+
+.nav-menu > li > a:hover{
+    color:#f4b400;
+}
+
+/* Highlight active menu item */
+
+.current-menu-item > a{
+    color:#f4b400;
+}
+
+/* =========================
+   SUBMENU
+========================= */
+
+.nav-menu .sub-menu{
+    position:absolute;
+    top:100%;
+    left:50%;
+    transform:translateX(-50%);
+    background:#333;
+    list-style:none;
+    padding:0;
+    margin:0;
+    min-width:180px;
+    display:none;
+    z-index:999;
+}
+
+/* Submenu items */
+
+.nav-menu .sub-menu li{
+    width:100%;
+}
+
+/* Submenu links */
+
+.nav-menu .sub-menu a{
+    display:block;
+    padding:10px 15px;
+    color:white;
+    text-decoration:none;
+    font-weight:normal;
+}
+
+/* Hover effect */
+
+.nav-menu .sub-menu a:hover{
+    background:#444;
+}
+
+/* Show dropdown */
+
+.nav-menu li:hover > .sub-menu{
+    display:block;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* =========================
+   PAGE CONTENT
+========================= */
+
+.page-title{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.page-content{
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* =========================
+   API TABLE
+========================= */
+
+.api-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:30px;
+}
+
+.api-table th,
+.api-table td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:left;
+}
+
+.api-table th{
+    background:#222;
+    color:white;
+}
+
+.api-table tr:nth-child(even){
+    background:#f5f5f5;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer{
+    background:#1e1e1e;
+    color:#ccc;
+    padding:60px 20px 20px;
+}
+
+.footer-container{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+}
+
+/* Footer Columns */
+
+.footer-column{
+    flex:1;
+}
+
+.footer-column h3{
+    color:white;
+    margin-bottom:20px;
+    font-size:18px;
+}
+
+/* Footer Links */
+
+.footer-column ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer-column ul li{
+    margin-bottom:10px;
+}
+
+.footer-column ul li a{
+    text-decoration:none;
+    color:#ccc;
+    font-size:14px;
+}
+
+.footer-column ul li a:hover{
+    color:#4db2ff;
+}
+
+/* Footer Logo */
+
+.footer-logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.footer-logo img{
+    width:40px;
+}
+
+.footer-logo h2{
+    color:#4db2ff;
+    margin:0;
+}
+
+/* Social Icons */
+
+.social-icons{
+    display:flex;
+    gap:10px;
+}
+
+.social-icons a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    background:#333;
+    color:white;
+    text-decoration:none;
+    border-radius:4px;
+}
+
+.social-icons a:hover{
+    background:#4db2ff;
+}
+
+/* Footer Bottom */
+
+.footer-bottom{
+    border-top:1px solid #333;
+    margin-top:40px;
+    padding-top:20px;
+    text-align:center;
+    font-size:14px;
+    color:#aaa;
+}
+/* pagination  */
+.pagination{
+    margin-top:20px;
+}
+
+.pagination a{
+    padding:8px 12px;
+    background:#7a7474;
+    color:white;
+    text-decoration:none;
+    margin-right:10px;
+}
+
+.pagination a:hover{
+    background:#7a7474;
+}
+/* Team member  */
+.team-members{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.team-member{
+width:250px;
+border:1px solid #ddd;
+padding:15px;
+text-align:center;
+}
