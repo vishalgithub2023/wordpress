@@ -13,6 +13,39 @@ function custom_theme_setup(){
 add_action('after_setup_theme','custom_theme_setup');
 
 
+// admin script 
+function team_member_admin_scripts($hook) {
+
+    global $post;
+
+    if($hook == 'post.php' || $hook == 'post-new.php') {
+
+        if(isset($post) && $post->post_type === 'team_member') {
+
+            wp_enqueue_media();
+
+            wp_enqueue_script(
+                'team-member-script',
+                get_template_directory_uri() . '/team-member.js',
+                array('jquery'),
+                null,
+                true
+            );
+        }
+    }
+}
+
+add_action('admin_enqueue_scripts', 'team_member_admin_scripts');
+
+// add_file_upload_support
+
+function add_file_upload_support(){
+echo ' enctype="multipart/form-data"';
+}
+
+add_action('post_edit_form_tag','add_file_upload_support');
+
+
 function custom_theme_scripts(){
 
     wp_enqueue_style(
@@ -87,6 +120,8 @@ add_action('add_meta_boxes', 'team_member_meta_box');
 
 
 function team_member_meta_callback($post) {
+
+ wp_nonce_field('team_member_nonce_action','team_member_nonce');
     $fullName =get_post_meta($post->ID,'fullname',true);
     $designation = get_post_meta($post->ID, 'designation', true);
     $image =get_post_meta($post->ID,'image',true);
@@ -107,7 +142,16 @@ function team_member_meta_callback($post) {
 </p>
 <p>
 <label>Image</label><br>
-<input type="file" name="image" value="<?php echo esc_attr($image); ?>" style="width:100%;">
+
+<img id="team_image_preview" 
+     src="<?php echo esc_url($image); ?>" 
+     style="max-width:100px; display:<?php echo $image ? 'block' : 'none'; ?>; margin-bottom:10px;" />
+
+<input type="hidden" name="image" id="team_image" value="<?php echo esc_attr($image); ?>">
+
+<button type="button" class="button" id="upload_image_button">Upload Image</button>
+<button type="button" class="button" id="remove_image_button">Remove</button>
+
 </p>
 <p>
 <label>Short Bio</label><br>
@@ -143,33 +187,65 @@ function team_member_meta_callback($post) {
 
 
 function save_team_member_meta($post_id) {
-   if(isset($_POST['fullname']))
-        update_post_meta($post_id, 'fullname', $_POST['fullname']);
 
-    if(isset($_POST['designation']))
-        update_post_meta($post_id, 'designation', $_POST['designation']);
+// check post type
+$post_type = get_post_type($post_id);
+if($post_type !== 'team_member'){
+    return;
+}
+// nonce check
+    if(!isset($_POST['team_member_nonce'])){
+    return;
+}
+if(!wp_verify_nonce($_POST['team_member_nonce'],'team_member_nonce_action')){
+    return;
+    }
+    
+    // autosave check
+if(defined('DOING_AUTOSAVE') && DOING_AUTOSAVE){
+    return;
+}
+// permission check
+if(!current_user_can('edit_post',$post_id)){
+return;
+}
+// save fields
+if(isset($_POST['fullname'])){
+update_post_meta($post_id,'fullname',sanitize_text_field($_POST['fullname']));
+}
 
-    if(isset($_POST['image']))
-        update_post_meta($post_id, 'image', $_POST['image']);
+if(isset($_POST['designation'])){
+update_post_meta($post_id,'designation',sanitize_text_field($_POST['designation']));
+}
 
-  if(isset($_POST['shortbio']))
-        update_post_meta($post_id, 'shortbio', $_POST['shortbio']);
+// image 
+if(isset($_POST['image'])){
+    update_post_meta($post_id, 'image', esc_url_raw($_POST['image']));
+}
 
-    if(isset($_POST['email']))
-        update_post_meta($post_id, 'email', $_POST['email']);
+if(isset($_POST['shortbio'])){
+update_post_meta($post_id,'shortbio',sanitize_textarea_field($_POST['shortbio']));
+}
 
-    if(isset($_POST['phone']))
-        update_post_meta($post_id, 'phone', $_POST['phone']);
+if(isset($_POST['email'])){
+update_post_meta($post_id,'email',sanitize_email($_POST['email']));
+}
 
-    if(isset($_POST['facebook']))
-        update_post_meta($post_id, 'facebook', $_POST['facebook']);
+if(isset($_POST['phone'])){
+update_post_meta($post_id,'phone',sanitize_text_field($_POST['phone']));
+}
 
-    if(isset($_POST['linkedin']))
-        update_post_meta($post_id, 'linkedin', $_POST['linkedin']);
+if(isset($_POST['facebook'])){
+update_post_meta($post_id,'facebook',esc_url_raw($_POST['facebook']));
+}
 
-    if(isset($_POST['twitter']))
-        update_post_meta($post_id, 'twitter', $_POST['twitter']);
+if(isset($_POST['linkedin'])){
+update_post_meta($post_id,'linkedin',esc_url_raw($_POST['linkedin']));
+}
 
+if(isset($_POST['twitter'])){
+update_post_meta($post_id,'twitter',esc_url_raw($_POST['twitter']));
+}
 }
 
 add_action('save_post', 'save_team_member_meta');
@@ -183,13 +259,13 @@ $args = array(
 );
 
 $query = new WP_Query($args);
-
 $output = '<table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse:collapse;">';
 
 $output .= '
 <tr>
 <th>Name</th>
 <th>Designation</th>
+<th>Image</th>
 <th>Short Bio</th>
 <th>Email</th>
 <th>Phone</th>
@@ -207,6 +283,7 @@ $query->the_post();
 
 $name = get_post_meta(get_the_ID(),'fullname',true);
 $designation = get_post_meta(get_the_ID(),'designation',true);
+$image = get_post_meta(get_the_ID(),'image',true);
 $shortbio = get_post_meta(get_the_ID(),'shortbio',true);
 $email = get_post_meta(get_the_ID(),'email',true);
 $phone = get_post_meta(get_the_ID(),'phone',true);
@@ -218,6 +295,7 @@ $output .= '<tr>';
 
 $output .= '<td>'.esc_html($name).'</td>';
 $output .= '<td>'.esc_html($designation).'</td>';
+$output .= '<td><img src="'.esc_url($image).'" width="50"></td>';
 $output .= '<td>'.esc_html($shortbio).'</td>';
 $output .= '<td>'.esc_html($email).'</td>';
 $output .= '<td>'.esc_html($phone).'</td>';
